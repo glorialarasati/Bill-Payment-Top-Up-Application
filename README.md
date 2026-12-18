@@ -36,5 +36,8 @@ Aplikasi web untuk melakukan pembayaran tagihan. Dimana semua transaksi hanya si
 ![SPP](img/mobile/spp.jpeg)
 ![Riwayat](img/mobile/riwayat.jpeg)
 
+## Link deploy
+untuk deploy saya menggunakan vercel https://bill-topup-pay.vercel.app/
+
 ## Data Demo
 Nomor pelanggan, NIM, kode tagihan, dan nomor HP untuk pengujian ada di DATA_DEMO.md.
