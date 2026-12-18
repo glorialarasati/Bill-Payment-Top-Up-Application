@@ -21,6 +21,7 @@ Aplikasi web untuk melakukan pembayaran tagihan. Dimana semua transaksi hanya si
 ## Tampilan Aplikasi
 
 - Desktop
+
 ![Beranda](img/desktop/beranda.png)
 ![Bayar Tagihan](img/desktop/bayar-tagihan.png)
 ![Pulsa](img/desktop/pulsa.png)
@@ -28,6 +29,7 @@ Aplikasi web untuk melakukan pembayaran tagihan. Dimana semua transaksi hanya si
 ![Riwayat](img/desktop/riwayat.png)
 
 - Mobile
+
 ![Beranda](img/mobile/beranda.jpeg)
 ![Bayar Tagihan](img/mobile/bayar-tagihan.jpeg)
 ![Pulsa](img/mobile/pulsa.jpeg)
