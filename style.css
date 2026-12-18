@@ -77,7 +77,9 @@ td input{width:18px;height:18px}
 .prov small{display:block;font-size:10px;color:var(--mu);font-weight:400}
 .nom{padding:16px 10px;border:1px solid var(--line);background:var(--card2);border-radius:12px;font-weight:700}
 .nom.on{background:var(--prd);color:#fff;border-color:var(--prd)}
-.pv div{display:flex;justify-content:space-between;padding:5px 0;color:var(--mu)}.pv b{color:var(--tx)}
+#prev{display:block;padding:0}
+.pv div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;color:var(--mu)}
+.pv b{text-align:right}.pv b{color:var(--tx)}
 .pv .t b{font-size:22px;color:var(--am)}
 /* ===== MODAL, TOAST, STRUK ===== */
 #modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:50;padding:14px}
