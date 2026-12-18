@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BayarKita – Simulasi Pembayaran Tagihan & Pulsa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="logo"><div class="lg" aria-hidden="true">▣</div><div><b>Bayar<i>Kita</i></b><small>SIMULASI PEMBAYARAN</small></div></div>
+    <div class="pill mono" id="balChip" title="Saldo simulasi"></div>
+    <button class="ib" id="theme" aria-label="Ganti tema terang/gelap">☀</button>
+    <div class="av">AP</div><div class="who"><b>Andi Pratama</b><small>Akun demo</small></div>
+  </div>
+  <nav aria-label="Navigasi utama" id="nav">
+    <button data-go="home">Beranda</button><button data-go="bill">Bayar Tagihan</button><button data-go="spp">SPP / Kuliah</button>
+    <button data-go="pulsa">Pulsa & Paket</button><button data-go="hist">Riwayat</button><button data-go="tut">Tutorial</button>
+  </nav>
+</header>
+<main>
+<!-- ===== 1. BERANDA ===== -->
+<section class="view" id="v-home">
+  <h1>Halo, Andi! 👋</h1><p class="sub" id="today"></p>
+  <div class="hero">
+    <div class="bal">
+      <small>Saldo Simulasi</small><div class="big" id="balBig"></div>
+      <div class="mono" style="font-size:11px;margin:4px 0 14px">No. Akun Demo · 8808 4455 2026 001</div>
+      <button class="btn am" id="topup">+ Top Up Simulasi</button> <button class="btn out" style="color:#fff;border-color:#fff8" data-go="hist">Lihat Riwayat</button>
+      <p style="font-size:12px;margin-top:14px" id="balNote"></p>
+    </div>
+    <div class="promo"><span class="tag">PAKET DATA</span><h2>Paket data mulai Rp25.000</h2>
+      <p>Semua provider: Telkomsel, XL, Indosat, Tri, Smartfren, Axis. Nomor diawali 08 langsung terdeteksi otomatis.</p><br>
+      <button class="btn" style="background:#fff;color:#111" data-go="pulsa">Isi Pulsa & Paket →</button></div>
+  </div>
+  <h2 style="margin-bottom:10px">Akses Cepat — Bayar Tagihan</h2>
+  <div class="grid g4" id="quick"></div>
+  <div class="grid g2" style="margin-top:12px">
+    <button class="tile" data-go="spp"><span class="ico">🎓</span><span><b>Biaya Kuliah / SPP</b><small>Cicilan semester per NIM 12 digit — centang & bayar sekaligus.</small></span></button>
+    <button class="tile" data-go="pulsa"><span class="ico">📱</span><span><b>Isi Pulsa & Paket Data</b><small>6 provider, deteksi otomatis dari prefix 08.</small></span></button>
+  </div>
+  <div class="card" style="margin-top:18px"><h2>Tiga Cara Bayar di Setiap Layanan</h2>
+    <div class="grid g3" style="margin-top:12px">
+      <div class="tile"><span><b>🏦 Virtual Account</b><small>Nomor VA unik per bank + instruksi transfer.</small></span></div>
+      <div class="tile"><span><b>▦ QRIS</b><small>Kode QR simulasi dengan hitung mundur 5 menit.</small></span></div>
+      <div class="tile"><span><b>🏪 Teller / Kasir</b><small>Kode pembayaran + daftar lokasi (Indomaret, Alfamart, dll).</small></span></div></div></div>
+  <div class="grid" style="grid-template-columns:1fr;margin-top:18px" id="homeCols">
+    <div class="card"><div class="rec" style="border:0"><h2>Transaksi Terakhir</h2><a href="#" data-go="hist" style="color:var(--pr);font-weight:700">Lihat semua</a></div><div id="recent"></div></div>
+  </div>
+  <div class="card" style="margin-top:18px"><h2>Pertanyaan yang Sering Diajukan (FAQ)</h2>
+    <details open><summary>Apakah BayarKita memakai uang sungguhan?</summary><p>Tidak. Semua hanyalah simulasi: tidak ada backend dan tidak ada API pembayaran nyata. Saldo dan riwayat tersimpan di localStorage browser Anda.</p></details>
+    <details><summary>Bagaimana cara mencoba tagihan yang tersedia?</summary><p>Gunakan nomor pada data simulasi yang tercantum di dokumentasi proyek (DATA_DEMO.md).</p></details>
+    <details><summary>Kode QRIS saya kedaluwarsa, bagaimana?</summary><p>Tekan tombol "Buat QR Baru" pada jendela pembayaran.</p></details>
+    <details><summary>Mengapa status cicilan SPP langsung menjadi LUNAS?</summary><p>Karena simulasi: setelah pembayaran sukses, status disimpan di localStorage.</p></details>
+    <details><summary>Bisakah struk dicetak?</summary><p>Bisa. Tekan "Cetak Struk" pada bukti pembayaran (window.print) lalu simpan sebagai PDF.</p></details>
+  </div>
+</section>
+<!-- ===== 2. BAYAR TAGIHAN ===== -->
+<section class="view" id="v-bill">
+  <h1>Bayar Tagihan</h1><p class="sub">PLN, PDAM, Internet, dan Seminar/Event — cek tagihan dulu, bayar dengan VA, QRIS, atau teller.</p>
+  <div class="grid g4" id="btypes" style="margin-bottom:14px"></div>
+  <div class="card"><label for="billNo" id="billLbl"></label><small id="billHint" style="color:var(--mu)"></small>
+    <div class="row" style="margin-top:8px"><div style="flex:1"><input id="billNo" class="mono" autocomplete="off" inputmode="numeric"><div class="err" id="billErr" role="alert"></div></div>
+    <button class="btn pri" id="billBtn">🔍 Cek Tagihan</button></div>
+    </div>
+  <div id="billRes" style="margin-top:14px" aria-live="polite"></div>
+  <div class="note"><b>Catatan simulasi:</b> tombol "Bayar Sekarang" membuka pilihan Virtual Account, QRIS, dan Teller/Kasir. Setelah pembayaran berhasil saldo simulasi berkurang dan struk dapat dicetak.</div>
+</section>
+<!-- ===== 3. SPP ===== -->
+<section class="view" id="v-spp">
+  <h1>Biaya Kuliah / SPP</h1><p class="sub">Cari cicilan berdasarkan NIM 12 digit atau kode tagihan SPP, centang yang belum lunas, lalu bayar sekaligus.</p>
+  <div class="tabs" role="tablist"><button class="on" data-sm="nim">Berdasarkan NIM</button><button data-sm="kode">Berdasarkan Kode Tagihan</button></div>
+  <div class="card"><label for="sppNo" id="sppLbl"></label><small id="sppHint" style="color:var(--mu)"></small>
+    <div class="row" style="margin-top:8px"><div style="flex:1"><input id="sppNo" class="mono" inputmode="numeric" autocomplete="off"><div class="err" id="sppErr" role="alert"></div></div>
+    <button class="btn pri" id="sppBtn">🔍 Lihat Cicilan</button></div>
+    </div>
+  <div id="sppRes" style="margin-top:14px" aria-live="polite"></div>
+</section>
+<!-- ===== 4. PULSA ===== -->
+<section class="view" id="v-pulsa">
+  <h1>Isi Pulsa & Paket Data</h1><p class="sub">Ketik nomor HP diawali 08 — provider terdeteksi otomatis dari prefix, atau pilih manual dari grid provider.</p>
+  <div class="pl"><div>
+    <div class="card"><label for="hp">📞 Nomor HP Tujuan <span style="color:var(--rd)">*</span></label><small style="color:var(--mu)">10–13 digit, harus diawali 08. Awalan +62 otomatis dinormalisasi menjadi 08.</small>
+      <input id="hp" class="mono" inputmode="tel" placeholder="Masukkan nomor HP, mis. 08xxxxxxxxxx" style="margin-top:8px"><div class="err" id="hpErr" role="alert"></div>
+      </div>
+    <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Pilih Provider</h3><div class="grid g3" id="provs"></div>
+      <div class="tabs" style="margin-top:14px"><button class="on" data-pt="reg">Pulsa Reguler</button><button data-pt="data">Paket Data</button></div>
+      <h3 id="nomT">Pilih Nominal Pulsa</h3><div class="grid g3" id="noms"></div><input id="custom" type="number" min="5000" max="1000000" step="1000" placeholder="Nominal custom (min Rp5.000)" style="display:none;margin-top:10px"></div>
+  </div>
+  <aside class="card pv"><h2 style="margin-bottom:10px">🧾 Pratinjau Transaksi</h2><div id="prev"></div>
+    <button class="btn pri full" id="pulsaBtn" style="margin-top:14px">Lanjut ke Pembayaran →</button>
+    <p style="font-size:11px;color:var(--mu);text-align:center;margin-top:8px">Berikutnya: pilih Virtual Account, QRIS, atau Teller/Kasir.</p></aside></div>
+</section>
+<!-- ===== 5. RIWAYAT ===== -->
+<section class="view" id="v-hist">
+  <div class="row" style="justify-content:space-between"><div><h1>Riwayat Transaksi</h1><p class="sub">Semua pembayaran simulasi tersimpan di localStorage browser ini.</p></div><button class="btn red" id="clear">🗑 Hapus Semua</button></div>
+  <div class="grid g3" id="stats"></div>
+  <div class="card" style="margin:14px 0"><div class="grid g3"><input id="fq" placeholder="🔍 Cari nama, tujuan, kode..." aria-label="Cari transaksi">
+    <select id="ft" aria-label="Filter jenis"><option value="">Semua jenis</option><option>Tagihan Umum</option><option>SPP</option><option>Pulsa</option></select>
+    <select id="fs" aria-label="Filter status"><option value="">Semua status</option><option value="berhasil">Berhasil</option></select></div>
+    <small style="color:var(--mu)" id="fcount"></small></div>
+  <div id="hlist" class="grid"></div>
+</section>
+<!-- ===== 6. TUTORIAL ===== -->
+<section class="view" id="v-tut">
+  <h1>Tutorial</h1><p class="sub">Alur singkat memakai BayarKita.</p>
+  <div class="card"><ol style="color:var(--tx);line-height:2"><li>Pilih layanan di Beranda atau di menu navigasi.</li><li>Isi nomor pelanggan / NIM / nomor HP, lalu tekan tombol cek.</li><li>Periksa rincian tagihan pada kartu hasil atau pratinjau.</li><li>Tekan Bayar, pilih Virtual Account, QRIS, atau Teller/Kasir.</li><li>Tekan "Bayar Sekarang", tunggu proses, lalu cetak struk.</li><li>Lihat semua transaksi di menu Riwayat.</li></ol></div>
+</section>
+</main>
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="box" id="mb"></div></div>
+<div id="toasts" aria-live="polite"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
