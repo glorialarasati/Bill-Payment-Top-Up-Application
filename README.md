@@ -21,11 +21,11 @@ Aplikasi web untuk melakukan pembayaran tagihan. Dimana semua transaksi hanya si
 ## Tampilan Aplikasi
 
 - Desktop
-![Beranda](img/desktop/beranda.jpeg)
-![Bayar Tagihan](img/desktop/bayar-tagihan.jpeg)
-![Pulsa](img/desktop/pulsa.jpeg)
-![SPP](img/desktop/spp.jpeg)
-![Riwayat](img/desktop/riwayat.jpeg)
+![Beranda](img/desktop/beranda.png)
+![Bayar Tagihan](img/desktop/bayar-tagihan.png)
+![Pulsa](img/desktop/pulsa.png)
+![SPP](img/desktop/spp.png)
+![Riwayat](img/desktop/riwayat.png)
 
 - Mobile
 ![Beranda](img/mobile/beranda.jpeg)
