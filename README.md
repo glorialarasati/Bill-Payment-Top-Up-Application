@@ -1,6 +1,6 @@
 # BayarKita – Simulasi Pembayaran Tagihan & Pulsa
 
-Aplikasi web frontend (HTML5, CSS3, Vanilla JS ES6+) tanpa backend. Semua transaksi hanya simulasi.
+Aplikasi web untuk melakukan pembayaran tagihan. Dimana semua transaksi hanya simulasi.
 
 ## Cara Menjalankan
 1. Simpan `index.html`, `style.css`, `data.js`, `app.js` dalam satu folder.
