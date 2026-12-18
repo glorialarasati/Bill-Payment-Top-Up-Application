@@ -18,5 +18,21 @@ Aplikasi web untuk melakukan pembayaran tagihan. Dimana semua transaksi hanya si
 - Validasi real-time, loading state, toast, modal, struk cetak (window.print)
 - Riwayat dengan pencarian & filter, dark/light mode, responsif
 
+## Tampilan Aplikasi
+
+- Desktop
+![Beranda](img/desktop/beranda.jpeg)
+![Bayar Tagihan](img/desktop/bayar-tagihan.jpeg)
+![Pulsa](img/desktop/pulsa.jpeg)
+![SPP](img/desktop/spp.jpeg)
+![Riwayat](img/desktop/riwayat.jpeg)
+
+- Mobile
+![Beranda](img/mobile/beranda.jpeg)
+![Bayar Tagihan](img/mobile/bayar-tagihan.jpeg)
+![Pulsa](img/mobile/pulsa.jpeg)
+![SPP](img/mobile/spp.jpeg)
+![Riwayat](img/mobile/riwayat.jpeg)
+
 ## Data Demo
 Nomor pelanggan, NIM, kode tagihan, dan nomor HP untuk pengujian ada di DATA_DEMO.md.
